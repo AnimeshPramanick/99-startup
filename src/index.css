@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF6F0;
+  --color-ivory: #FFFDF9;
+  --color-beige: #F3ECE2;
+  --color-sand: #E7DDD0;
+  --color-espresso: #30241E;
+  --color-cocoa: #6F5D52;
+  --color-taupe: #958275;
+  --color-sage-soft: #E2EBDD;
+  --color-sage: #65805B;
+  --color-sage-deep: #4F6846;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg-cream: #FAF6F0;
+  --bg-ivory: #FFFDF9;
+  --bg-beige: #F3ECE2;
+  --border-sand: #E7DDD0;
+  --ink-espresso: #30241E;
+  --ink-cocoa: #6F5D52;
+  --ink-taupe: #958275;
+  --sage-soft: #E2EBDD;
+  --sage: #65805B;
+  --sage-deep: #4F6846;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Soft, gentle marquee strip */
+@keyframes soft-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.soft-marquee-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .soft-marquee-track {
+    animation: soft-marquee 34s linear infinite;
+  }
+}
+
+.soft-marquee-track[data-paused="true"],
+.soft-marquee-wrap:hover .soft-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CBB9;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage);
+}
+
+/* Clear, soft focus ring */
+:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+}
